@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="no" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora 2ary — Guide til Secondary Venture</title>
+  <style>
+    :root {
+      --bg:       #08061a;
+      --surface:  #100d26;
+      --card:     #151130;
+      --card-h:   #1c1840;
+      --border:   #241d47;
+      --border-h: #3d3373;
+      --purple:   #7c3aed;
+      --purple-l: #a78bfa;
+      --purple-xl:#c4b5fd;
+      --purple-d: #4c1d95;
+      --green:    #059669;
+      --green-l:  #34d399;
+      --green-d:  #064e3b;
+      --red:      #f43f5e;
+      --gold:     #f59e0b;
+      --text:     #ede8ff;
+      --text-2:   #c4badf;
+      --muted:    #7c6fa8;
+      --radius:   14px;
+      --radius-sm:8px;
+      --radius-lg:20px;
+      --shadow:   0 4px 24px rgba(0,0,0,.4);
+      --glow-p:   0 0 40px rgba(124,58,237,.2);
+      --glow-g:   0 0 40px rgba(5,150,105,.15);
+    }
+    [data-theme="light"] {
+      --bg:       #f3eeff;
+      --surface:  #ebe3ff;
+      --card:     #ffffff;
+      --card-h:   #f5f0ff;
+      --border:   #d4c5f5;
+      --border-h: #a78bfa;
+      --text:     #1a0d3b;
+      --text-2:   #3b2f6b;
+      --muted:    #7c6fa8;
+      --shadow:   0 4px 24px rgba(124,58,237,.1);
+      --glow-p:   0 0 40px rgba(124,58,237,.08);
+      --glow-g:   0 0 40px rgba(5,150,105,.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      transition: background .3s, color .3s;
+    }
+
+    /* Aurora background */
+    .aurora-bg {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .aurora-bg::before, .aurora-bg::after {
+      content: ''; position: absolute; border-radius: 50%;
+      filter: blur(90px); opacity: .18;
+      animation: auroraFloat 14s ease-in-out infinite alternate;
+    }
+    .aurora-bg::before {
+      width: 620px; height: 420px;
+      background: radial-gradient(ellipse, #7c3aed, transparent 70%);
+      top: -120px; left: -80px;
+    }
+    .aurora-bg::after {
+      width: 520px; height: 360px;
+      background: radial-gradient(ellipse, #059669, transparent 70%);
+      bottom: -100px; right: -60px;
+      animation-delay: -7s; animation-direction: alternate-reverse;
+    }
+    @keyframes auroraFloat {
+      0%   { transform: translate(0,0) scale(1); }
+      100% { transform: translate(60px,40px) scale(1.15); }
+    }
+    [data-theme="light"] .aurora-bg::before,
+    [data-theme="light"] .aurora-bg::after { opacity: .05; }
+    nav, .hero, .section, footer { position: relative; z-index: 1; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(8,6,26,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.25rem;
+      display: flex; align-items: center; gap: 0;
+      transition: background .3s;
+    }
+    [data-theme="light"] nav { background: rgba(243,238,255,.9); }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: .55rem;
+      padding: .8rem 1rem .8rem 0;
+      margin-right: .75rem;
+      border-right: 1px solid var(--border);
+      flex-shrink: 0; text-decoration: none;
+    }
+    .nav-logo-mark {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--purple), var(--green));
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; font-weight: 900; color: #fff; flex-shrink: 0;
+    }
+    .nav-logo-text {
+      font-weight: 800; font-size: .95rem;
+      background: linear-gradient(90deg, var(--purple-l), var(--green-l));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex; align-items: center; flex: 1;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      background: none; border: none; color: var(--muted);
+      font-size: .81rem; font-weight: 500; cursor: pointer;
+      padding: .95rem .75rem; white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    .nav-btn:hover { color: var(--text); }
+    .nav-btn.active { color: var(--purple-l); border-bottom-color: var(--purple-l); }
+
+    .theme-toggle {
+      margin-left: auto; flex-shrink: 0;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 99px; cursor: pointer;
+      padding: .35rem .8rem; font-size: .78rem;
+      color: var(--text-2); transition: border-color .2s;
+      white-space: nowrap;
+    }
+    .theme-toggle:hover { border-color: var(--purple-l); }
+
+    .nav-hamburger {
+      display: none; background: none; border: none;
+      color: var(--text); cursor: pointer;
+      padding: .5rem; font-size: 1.2rem; margin-left: .5rem;
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column; align-items: flex-start;
+        position: fixed; top: 52px; left: 0; right: 0;
+        background: var(--surface); border-bottom: 1px solid var(--border);
+        padding: .5rem 0; z-index: 99;
+      }
+      .nav-links.open .nav-btn { padding: .8rem 1.5rem; border-bottom: none; width: 100%; }
+      .nav-hamburger { display: block; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 5.5rem 1.5rem 4.5rem;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(124,58,237,.12); border: 1px solid rgba(124,58,237,.3);
+      color: var(--purple-xl); font-size: .73rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: .4rem 1rem; border-radius: 99px; margin-bottom: 1.75rem;
+    }
+    .pill-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-l), var(--green-l));
+    }
+    .hero h1 {
+      font-size: clamp(2.3rem, 6vw, 4rem);
+      font-weight: 900; line-height: 1.1;
+      margin-bottom: 1.25rem; letter-spacing: -.025em;
+    }
+    .grad-text {
+      background: linear-gradient(135deg, var(--purple-xl) 0%, var(--green-l) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.07rem; color: var(--text-2);
+      max-width: 530px; margin: 0 auto 3rem;
+    }
+    .hero-bento {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1rem; max-width: 600px; margin: 0 auto;
+    }
+    @media (max-width: 460px) { .hero-bento { grid-template-columns: 1fr; } }
+    .bento-stat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem 1rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .bento-stat:hover { border-color: var(--border-h); box-shadow: var(--glow-p); }
+    .bento-val {
+      font-size: 1.8rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--purple-l), var(--green-l));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .bento-lbl { font-size: .73rem; color: var(--muted); margin-top: .25rem; }
+
+    /* ── SECTIONS ── */
+    .section { display: none; max-width: 880px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+    .section.active { display: block; }
+    .sec-header { margin-bottom: 2.25rem; }
+    .sec-title { font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; margin-bottom: .5rem; }
+    .sec-sub { color: var(--muted); font-size: 1rem; }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem;
+      transition: border-color .2s;
+    }
+    .card:hover { border-color: var(--border-h); }
+    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: .6rem; display: flex; align-items: center; gap: .5rem; }
+    .card p { color: var(--text-2); font-size: .9rem; }
+
+    .card-grad {
+      position: relative; background: var(--card);
+      border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem;
+    }
+    .card-grad::before {
+      content: ''; position: absolute; inset: 0;
+      border-radius: var(--radius); padding: 1px;
+      background: linear-gradient(135deg, var(--purple-d), var(--green-d));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+    .card-grad h3 { font-size: 1rem; font-weight: 700; margin-bottom: .65rem; }
+    .card-grad p { color: var(--text-2); font-size: .9rem; line-height: 1.7; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* ── ACCORDION CARDS ── */
+    .type-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.4rem;
+      cursor: pointer; margin-bottom: .75rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .type-card:hover { border-color: var(--border-h); }
+    .type-card.open { border-color: var(--purple); box-shadow: var(--glow-p); }
+    .tc-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .tc-left { display: flex; align-items: center; gap: .75rem; }
+    .tc-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .tc-icon.p { background: rgba(124,58,237,.15); }
+    .tc-icon.g { background: rgba(5,150,105,.12); }
+    .tc-icon.go { background: rgba(245,158,11,.1); }
+    .tc-icon.m { background: rgba(167,139,250,.1); }
+    .tc-title { font-weight: 700; font-size: .97rem; }
+    .tc-arrow { color: var(--muted); transition: transform .25s; font-size: 1.2rem; flex-shrink: 0; }
+    .type-card.open .tc-arrow { transform: rotate(90deg); color: var(--purple-l); }
+    .tc-body {
+      display: none; margin-top: 1.25rem; padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .type-card.open .tc-body { display: block; }
+    .tc-body p { color: var(--text-2); font-size: .9rem; margin-bottom: .9rem; line-height: 1.7; }
+    .tc-list { display: flex; flex-direction: column; gap: .5rem; }
+    .tc-list-item { display: flex; gap: .7rem; font-size: .87rem; color: var(--text-2); }
+    .tc-bullet {
+      width: 6px; height: 6px; border-radius: 50;
+      background: linear-gradient(135deg, var(--purple-l), var(--green-l));
+      flex-shrink: 0; margin-top: .55rem; border-radius: 50%;
+    }
+    .tc-tag {
+      display: inline-block; font-size: .7rem; font-weight: 700;
+      padding: .2rem .7rem; border-radius: 99px; margin-bottom: 1rem;
+      letter-spacing: .04em; text-transform: uppercase;
+    }
+    .tc-tag.p { background: rgba(124,58,237,.15); color: var(--purple-xl); }
+    .tc-tag.g { background: rgba(5,150,105,.12); color: var(--green-l); }
+    .tc-tag.go { background: rgba(245,158,11,.1); color: #fbbf24; }
+    .tc-tag.m { background: rgba(167,139,250,.1); color: var(--purple-l); }
+
+    /* ── PROCESS FLOW ── */
+    .flow-wrap { position: relative; padding-left: 2.25rem; }
+    .flow-line {
+      position: absolute; left: .8rem; top: 1.5rem; bottom: 1.5rem;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--purple), var(--green), transparent);
+    }
+    .flow-step {
+      position: relative; margin-bottom: 1.25rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+      transition: border-color .2s;
+    }
+    .flow-step:hover { border-color: var(--border-h); }
+    .flow-dot {
+      position: absolute; left: -1.7rem; top: 1.55rem;
+      width: 1rem; height: 1rem; border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--green));
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--purple-d);
+    }
+    .flow-num {
+      font-size: .68rem; font-weight: 800; color: var(--purple-l);
+      letter-spacing: .1em; text-transform: uppercase; margin-bottom: .3rem;
+    }
+    .flow-step h4 { font-size: .97rem; font-weight: 700; margin-bottom: .35rem; }
+    .flow-step p { font-size: .86rem; color: var(--text-2); }
+
+    /* ── CALCULATOR ── */
+    .calc-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 2rem; margin-bottom: 2rem;
+    }
+    .calc-title { font-size: 1rem; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: .6rem; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    @media (max-width: 560px) { .calc-grid { grid-template-columns: 1fr; } }
+    .calc-field label {
+      display: block; font-size: .73rem; font-weight: 700;
+      color: var(--muted); margin-bottom: .45rem;
+      text-transform: uppercase; letter-spacing: .07em;
+    }
+    .calc-field input {
+      width: 100%; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      color: var(--text); font-size: .95rem; padding: .65rem 1rem;
+      outline: none; transition: border-color .2s, box-shadow .2s;
+    }
+    .calc-field input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124,58,237,.15); }
+    .calc-result { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
+    @media (max-width: 480px) { .calc-result { grid-template-columns: 1fr; } }
+    .res-box {
+      background: linear-gradient(135deg, rgba(124,58,237,.1), rgba(5,150,105,.08));
+      border: 1px solid rgba(124,58,237,.2);
+      border-radius: var(--radius); padding: 1.1rem; text-align: center;
+    }
+    .res-val {
+      font-size: 1.5rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--purple-l), var(--green-l));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .res-lbl { font-size: .73rem; color: var(--muted); margin-top: .3rem; }
+
+    /* ── PROS / CONS ── */
+    .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 560px) { .pros-cons { grid-template-columns: 1fr; } }
+    .pc-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+    }
+    .pc-box.pros { border-top: 3px solid var(--green); }
+    .pc-box.cons { border-top: 3px solid var(--red); }
+    .pc-head { font-size: .9rem; font-weight: 800; margin-bottom: 1.1rem; }
+    .pc-head.p { color: var(--green-l); }
+    .pc-head.c { color: var(--red); }
+    .pc-item { display: flex; gap: .6rem; margin-bottom: .7rem; font-size: .87rem; color: var(--text-2); line-height: 1.55; }
+    .pc-dot { flex-shrink: 0; width: 5px; height: 5px; border-radius: 50%; margin-top: .55rem; }
+    .pc-dot.p { background: var(--green-l); }
+    .pc-dot.c { background: var(--red); }
+
+    /* ── PLAYERS ── */
+    .player-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px,1fr)); gap: 1rem; }
+    .player-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .player-card:hover { border-color: var(--border-h); box-shadow: var(--shadow); }
+    .p-type { font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; color: var(--green-l); margin-bottom: .45rem; }
+    .p-name { font-weight: 700; font-size: .97rem; margin-bottom: .4rem; }
+    .p-desc { font-size: .82rem; color: var(--muted); }
+
+    /* ── GLOSSARY ── */
+    .gloss-search {
+      width: 100%; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); color: var(--text); font-size: .95rem;
+      padding: .8rem 1.1rem; outline: none; margin-bottom: 1.5rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .gloss-search::placeholder { color: var(--muted); }
+    .gloss-search:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124,58,237,.12); }
+    .gloss-item { border-bottom: 1px solid var(--border); padding: 1rem 0; }
+    .gloss-item:last-child { border-bottom: none; }
+    .gloss-term { font-weight: 700; font-size: .95rem; margin-bottom: .3rem; color: var(--purple-xl); }
+    .gloss-def { font-size: .87rem; color: var(--text-2); }
+    .gloss-item.hidden { display: none; }
+
+    /* ── QUIZ ── */
+    .quiz-progress { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.75rem; }
+    .quiz-bar { flex: 1; height: 6px; background: var(--card); border-radius: 99px; overflow: hidden; }
+    .quiz-fill {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, var(--purple), var(--green));
+      transition: width .4s cubic-bezier(.4,0,.2,1);
+    }
+    .quiz-counter { font-size: .8rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+    .quiz-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 2rem; min-height: 280px;
+    }
+    .quiz-q-text { font-size: 1.05rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.5; }
+    .quiz-opts { display: flex; flex-direction: column; gap: .6rem; }
+    .quiz-opt {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm); padding: .85rem 1.1rem;
+      cursor: pointer; font-size: .9rem; color: var(--text); text-align: left;
+      display: flex; align-items: center; gap: .75rem;
+      transition: border-color .2s, background .2s;
+    }
+    .quiz-opt-letter {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--border); font-size: .75rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: background .2s;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--purple); background: rgba(124,58,237,.06); }
+    .quiz-opt:hover:not(:disabled) .quiz-opt-letter { background: var(--purple-d); }
+    .quiz-opt.correct { border-color: var(--green); background: rgba(5,150,105,.08); }
+    .quiz-opt.correct .quiz-opt-letter { background: var(--green-d); color: var(--green-l); }
+    .quiz-opt.wrong { border-color: var(--red); background: rgba(244,63,94,.06); }
+    .quiz-opt.wrong .quiz-opt-letter { background: rgba(244,63,94,.2); color: var(--red); }
+    .quiz-opt:disabled { cursor: default; }
+
+    .quiz-feedback {
+      margin-top: 1.25rem; padding: .9rem 1.1rem;
+      border-radius: var(--radius-sm); font-size: .87rem;
+      line-height: 1.6; display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: rgba(5,150,105,.1); color: var(--green-l); border: 1px solid rgba(5,150,105,.2); }
+    .quiz-feedback.no { background: rgba(244,63,94,.07); color: #fb7185; border: 1px solid rgba(244,63,94,.15); }
+
+    .quiz-next {
+      margin-top: 1.25rem; display: none;
+      background: linear-gradient(135deg, var(--purple), var(--green));
+      border: none; border-radius: var(--radius-sm);
+      color: #fff; font-size: .9rem; font-weight: 700;
+      padding: .7rem 1.5rem; cursor: pointer; transition: opacity .2s;
+    }
+    .quiz-next.show { display: inline-block; }
+    .quiz-next:hover { opacity: .85; }
+
+    .quiz-score {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 3rem 2rem;
+      text-align: center; display: none;
+    }
+    .quiz-score.show { display: block; }
+    .score-ring {
+      width: 100px; height: 100px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-d), var(--green-d));
+      border: 3px solid var(--purple-l);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 2rem; flex-direction: column;
+    }
+    .score-num { font-size: 1.8rem; font-weight: 900; }
+    .score-of { font-size: .72rem; color: var(--muted); }
+    .score-msg { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
+    .score-sub { color: var(--muted); font-size: .9rem; margin-bottom: 1.75rem; }
+
+    /* ── BADGE ── */
+    .badge {
+      display: inline-block; font-size: .68rem; font-weight: 700;
+      padding: .18rem .6rem; border-radius: 99px;
+      vertical-align: middle; margin-left: .4rem;
+    }
+    .badge-p  { background: rgba(124,58,237,.15); color: var(--purple-xl); }
+    .badge-g  { background: rgba(5,150,105,.12); color: var(--green-l); }
+    .badge-go { background: rgba(245,158,11,.1); color: #fbbf24; }
+
+    /* ── BUTTON ── */
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--purple), var(--green));
+      color: #fff; border: none; border-radius: var(--radius-sm);
+      padding: .65rem 1.5rem; font-size: .9rem; font-weight: 700;
+      cursor: pointer; transition: opacity .2s;
+    }
+    .btn:hover { opacity: .85; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2.5rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: .8rem;
+    }
+    .footer-logo {
+      font-size: .95rem; font-weight: 800;
+      background: linear-gradient(90deg, var(--purple-l), var(--green-l));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: .5rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="aurora-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-mark">A</div>
+    <span class="nav-logo-text">Aurora 2ary</span>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <button class="nav-btn active" data-section="intro">Intro</button>
+    <button class="nav-btn" data-section="types">Typer</button>
+    <button class="nav-btn" data-section="prosess">Prosess</button>
+    <button class="nav-btn" data-section="prising">Prising</button>
+    <button class="nav-btn" data-section="fordeler">Fordeler & Risiko</button>
+    <button class="nav-btn" data-section="aktorer">Aktører</button>
+    <button class="nav-btn" data-section="ordliste">Ordliste</button>
+    <button class="nav-btn" data-section="quiz">Quiz</button>
+  </div>
+  <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">☀ Lys modus</button>
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-pill">
+    <span class="pill-dot"></span>
+    Interaktiv guide
+  </div>
+  <h1>Forstå<br><span class="grad-text">Secondary Venture</span></h1>
+  <p>Alt du trenger å vite om andrehåndsmarkedet for venture-investeringer — fra grunnprinsippene til hvordan transaksjoner prises.</p>
+  <div class="hero-bento">
+    <div class="bento-stat">
+      <div class="bento-val">$130B+</div>
+      <div class="bento-lbl">Globalt volum (2024)</div>
+    </div>
+    <div class="bento-stat">
+      <div class="bento-val">~15%</div>
+      <div class="bento-lbl">Typisk diskonto til NAV</div>
+    </div>
+    <div class="bento-stat">
+      <div class="bento-val">3–5 år</div>
+      <div class="bento-lbl">Kortere tidshorisont enn primær</div>
+    </div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section id="intro" class="section active">
+  <div class="sec-header">
+    <div class="sec-title">Hva er secondary venture?</div>
+    <div class="sec-sub">Tenk på det som bruktmarkedet for venture-aksjer — men organisert, profesjonelt og i milliardklassen.</div>
+  </div>
+
+  <div class="card-grad">
+    <h3>🔄 Primær vs. sekundær — den korte versjonen</h3>
+    <p>Når du investerer <strong>primært</strong> i et venturefond, gir du penger til en forvalter som så investerer i startups over flere år. Du vet ikke på forhånd hvilke selskaper du ender opp i — det kalles «blindpool».<br><br>I et <strong>sekundærmarked</strong> kjøper du en allerede eksisterende andel fra noen som ønsker å selge — vanligvis til en rabatt. Du vet nøyaktig hva du kjøper, og unngår ventetiden.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>💡 Hvorfor selger noen?</h3>
+      <p>Pensjonskasser, endowments og fond-i-fond-investorer selger for å frigjøre kapital, rebalansere porteføljen, eller fordi strategien har endret seg. Det handler sjelden om at investeringen er dårlig.</p>
+    </div>
+    <div class="card">
+      <h3>🎯 Hvorfor kjøper andre?</h3>
+      <p>Kjøpere slipper å vente år på at et fond skal investere kapitalen. De får direkte eksponering til kjente porteføljeselskaper — og betaler gjerne mindre enn hva andelene egentlig er verdt.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📈 Et marked i sterk vekst</h3>
+    <p>Secondaries-markedet har vokst fra rundt $25 mrd i 2012 til over $130 mrd i 2024. Viktigste driver: stadig lengre levetid på private selskaper og et voksende behov for likviditet blant investorer som er låst inne i fond.</p>
+  </div>
+</section>
+
+<!-- TYPER -->
+<section id="types" class="section">
+  <div class="sec-header">
+    <div class="sec-title">Fire typer secondary-transaksjoner</div>
+    <div class="sec-sub">Klikk på hver type for å lære mer.</div>
+  </div>
+
+  <div class="type-card open" onclick="toggleCard(this)">
+    <div class="tc-header">
+      <div class="tc-left">
+        <div class="tc-icon p">🏦</div>
+        <div class="tc-title">LP Secondary <span class="badge badge-p">Klassisk</span></div>
+      </div>
+      <span class="tc-arrow">›</span>
+    </div>
+    <div class="tc-body">
+      <span class="tc-tag p">LP-ledet</span>
+      <p>Den vanligste formen: en eksisterende fondsinvestor (LP) selger sin andel til en ny kjøper. Kjøperen overtar alt — rettigheter, fremtidige utdelinger og eventuelle gjenværende kapitalforpliktelser.</p>
+      <div class="tc-list">
+        <div class="tc-list-item"><span class="tc-bullet"></span><span>Prises typisk som 70–95 % av fondets netto aktivaverdi (NAV)</span></div>
+        <div class="tc-list-item"><span class="tc-bullet"></span><span>Fondsforvalter (GP) må vanligvis godkjenne overføringen</span></div>
+        <div class="tc-list-item"><span class="tc-bullet"></span><span>Kan gjelde enkeltfond eller en hel portefølje av fond</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="type-card" onclick="toggleCard(this)">
+    <div class="tc-header">
+      <div class="tc-left">
+        <div class="tc-icon go">⚙️</div>
+        <div class="tc-title">GP-ledet Secondary / Continuation Vehicle <span class="badge badge-go">Raskest voksende</span></div>
+      </div>
+      <span class="tc-arrow">›</span>
+    </div>
+    <div class="tc-body">
+      <span class="tc-tag go">GP-ledet</span>
+      <p>Her er det fondsforvalteren (GP) som tar initiativ. De ønsker å beholde sine beste porteføljeselskaper lenger enn fondets opprinnelige levetid, og oppretter et nytt fond — et «continuation vehicle» — for å gjøre det. Eksisterende investorer velger å rulle over eller ta ut pengene.</p>
+      <div class="tc-list">
+        <div class="tc-list-item"><span class="tc-bullet"></span><span>Secondary-kjøpere investerer i det nye fondet til avtalt pris</span></div>
+        <div class="tc-list-item"><span class="tc-bullet"></span><span>Krever en uavhengig fairness opinion pga. interessekonflikt</span></div>
+        <div class="tc-list-item"><span class="tc-bullet"></span><span>Enkelt-selskaps-varianter (single-asset CV) utgjør nå ~60 % av volumet</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="type-card" onclick="toggleCard(this)">
+    <div class="tc-header">
+      <div class="tc-left">
+        <div class="tc-icon g">🚀</div>
+        <div class="tc-title">Direct Secondary <span class="badge badge-g">Venture-fokus</span></div>
+      </div>
+      <span class="tc-arrow">›</span>
+    </div>
+    <div class="tc-body">
+      <span class="tc-tag g">Direkte</span>
+      <p>Her kjøper du aksjer direkte i et privat selskap — ikke via et fond. Selgerne er typisk grunnleggere, tidlige ansatte eller tidlige investorer som ønsker å realisere noe av verdien uten å vente på børsnotering.</p>
+      <div class="tc-list">
+        <div class="tc-list-item"><span class="tc-bullet"></span><span>Strukturert som en «tender offer» eller bilateral kjøpsavtale</span></div>
+        <div class="tc-list-item"><span class="tc-bullet"></span><span>Prises ut fra siste finansieringsrunde eller markedsdata</span></div>
+        <div class="tc-list-item"><span class="tc-bullet"></span><span>Selskapet og eksisterende investorer har ofte forkjøpsrett (ROFR)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="type-card" onclick="toggleCard(this)">
+    <div class="tc-header">
+      <div class="tc-left">
+        <div class="tc-icon m">🔀</div>
+        <div class="tc-title">Strukturert Likviditet / Preferred-backed</div>
+      </div>
+      <span class="tc-arrow">›</span>
+    </div>
+    <div class="tc-body">
+      <span class="tc-tag m">Hybrid</span>
+      <p>En kreativ løsning som kombinerer elementer fra gjeld og egenkapital. Kjøper tilfører kapital og får prioritert avkastning (f.eks. garantert 1,5x) med mulighet for ytterligere oppside via warrants.</p>
+      <div class="tc-list">
+        <div class="tc-list-item"><span class="tc-bullet"></span><span>Brukes når direkte salg er vanskelig (forkjøpsrett, motstand fra selskapet)</span></div>
+        <div class="tc-list-item"><span class="tc-bullet"></span><span>Aksjonærer får delvis likviditet uten å selge aksjene direkte</span></div>
+        <div class="tc-list-item"><span class="tc-bullet"></span><span>Mer kompleks struktur — juridisk bistand er nødvendig</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROSESS -->
+<section id="prosess" class="section">
+  <div class="sec-header">
+    <div class="sec-title">Slik foregår en transaksjon</div>
+    <div class="sec-sub">En typisk LP secondary tar 2–4 måneder fra selger bestemmer seg til pengene skifter hender.</div>
+  </div>
+  <div class="flow-wrap">
+    <div class="flow-line"></div>
+    <div class="flow-step">
+      <div class="flow-dot"></div>
+      <div class="flow-num">Steg 1</div>
+      <h4>Selger bestemmer seg og engasjerer rådgiver</h4>
+      <p>LP-en identifiserer behovet for likviditet. For porteføljer over ~$50M engasjeres gjerne en placement agent (f.eks. Lazard eller Campbell Lutyens) som kjører en strukturert auksjonsprosess for å maksimere prisen.</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-dot"></div>
+      <div class="flow-num">Steg 2</div>
+      <h4>Datapakke og konfidensialitetsavtale (NDA)</h4>
+      <p>Potensielle kjøpere signerer NDA og mottar en detaljert datapakke: fondets NAV-rapporter, oversikt over porteføljeselskaper, gjenværende kapitalforpliktelser og fondets juridiske dokumenter.</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-dot"></div>
+      <div class="flow-num">Steg 3</div>
+      <h4>Indikativt tilbud (IOI)</h4>
+      <p>Kjøpere sender ikke-bindende tilbud — typisk uttrykt som en prosent av NAV. Selger og rådgiver rangerer dem på pris og betingelser, og inviterer de beste inn til neste runde.</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-dot"></div>
+      <div class="flow-num">Steg 4</div>
+      <h4>Due diligence</h4>
+      <p>Utvalgte kjøpere går grundig gjennom porteføljens selskaper, fondets avtalevilkår (LPA) og forvalterteamet. Spørsmål stilles via en strukturert Q&A-prosess.</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-dot"></div>
+      <div class="flow-num">Steg 5</div>
+      <h4>Bindende tilbud og forhandling</h4>
+      <p>Kjøper leverer et bindende bud med endelig pris og utkast til kjøpsavtale (SPA). Partene forhandler pris, garantier og eventuelle prisjusteringsmekanismer.</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-dot"></div>
+      <div class="flow-num">Steg 6</div>
+      <h4>Godkjenning og gjennomføring</h4>
+      <p>Fondsforvalter gir samtykke til overføringen. En overføringsavtale signeres og kapitalkontoen flyttes over til kjøper. Closing!</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRISING -->
+<section id="prising" class="section">
+  <div class="sec-header">
+    <div class="sec-title">Prising og verdivurdering</div>
+    <div class="sec-sub">Secondary-priser uttrykkes som prosent av NAV. Bruk kalkulatoren for å simulere en transaksjon.</div>
+  </div>
+
+  <div class="calc-box">
+    <div class="calc-title">🧮 NAV-kalkulator</div>
+    <div class="calc-grid">
+      <div class="calc-field">
+        <label>Fondets NAV (MNOK)</label>
+        <input type="number" id="nav" value="100" min="1" oninput="calcUpdate()" />
+      </div>
+      <div class="calc-field">
+        <label>Diskonto til NAV (%)</label>
+        <input type="number" id="discount" value="20" min="0" max="80" oninput="calcUpdate()" />
+      </div>
+      <div class="calc-field">
+        <label>Andel av fondet (%)</label>
+        <input type="number" id="stake" value="10" min="0.1" max="100" oninput="calcUpdate()" />
+      </div>
+      <div class="calc-field">
+        <label>Unfunded commitment (MNOK)</label>
+        <input type="number" id="unfunded" value="5" min="0" oninput="calcUpdate()" />
+      </div>
+    </div>
+    <div class="calc-result">
+      <div class="res-box">
+        <div class="res-val" id="r-price">—</div>
+        <div class="res-lbl">Kjøpesum (MNOK)</div>
+      </div>
+      <div class="res-box">
+        <div class="res-val" id="r-pct">—</div>
+        <div class="res-lbl">% av NAV betalt</div>
+      </div>
+      <div class="res-box">
+        <div class="res-val" id="r-total">—</div>
+        <div class="res-lbl">Total eksponering inkl. unfunded</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:1rem">
+    <div class="card">
+      <h3>📉 Høy diskonto (stor rabatt)</h3>
+      <p>Tidlig i fondets levetid, høy uinnkalt kapital, ukjent forvalter, dårlige markedsforhold eller konsentrert portefølje.</p>
+    </div>
+    <div class="card">
+      <h3>📈 Lav diskonto (nær NAV)</h3>
+      <p>Sent i fondets levetid, sterk forvalter med track record, attraktive selskaper nær børsnotering, gunstige markedsforhold.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>⚖️ NAV true-up</h3>
+    <p>Fordi det tar tid fra tilbud til closing, inkluderer mange avtaler en justeringsmekanisme: den endelige prisen settes mot den offisielle NAV-rapporten på closingdato. Dette beskytter begge parter mot markedssvingninger.</p>
+  </div>
+</section>
+
+<!-- FORDELER -->
+<section id="fordeler" class="section">
+  <div class="sec-header">
+    <div class="sec-title">Fordeler og risikoer</div>
+    <div class="sec-sub">Secondary-investeringer har et særegent risiko/avkastning-bilde sammenlignet med primærinvesteringer.</div>
+  </div>
+  <div class="pros-cons">
+    <div class="pc-box pros">
+      <div class="pc-head p">✅ Fordeler</div>
+      <div class="pc-item"><span class="pc-dot p"></span><span>Lavere J-curve — du investerer i modne porteføljer og slipper den lange ventetiden i starten</span></div>
+      <div class="pc-item"><span class="pc-dot p"></span><span>Innebygd rabatt — potensiell ekstra margin ved kjøp under NAV</span></div>
+      <div class="pc-item"><span class="pc-dot p"></span><span>Du vet hva du kjøper — porteføljens selskaper er allerede kjent</span></div>
+      <div class="pc-item"><span class="pc-dot p"></span><span>Bredere spredning — eksponering mot mange selskaper og sektorer</span></div>
+      <div class="pc-item"><span class="pc-dot p"></span><span>Kortere kapitalbinding — typisk 3–6 år mot 10–12 år for primærfond</span></div>
+      <div class="pc-item"><span class="pc-dot p"></span><span>Gir likviditet til grunnleggere og ansatte uten børsnotering</span></div>
+    </div>
+    <div class="pc-box cons">
+      <div class="pc-head c">⚠️ Risikoer</div>
+      <div class="pc-item"><span class="pc-dot c"></span><span>NAV kan overvurdere selskapene — private markeder oppdaterer verdiene tregest</span></div>
+      <div class="pc-item"><span class="pc-dot c"></span><span>Informasjonsasymmetri — selger vet alltid mer om porteføljen enn kjøper</span></div>
+      <div class="pc-item"><span class="pc-dot c"></span><span>Uinnkalt kapital — kjøper overtar fremtidige kapitalanrop fra fondet</span></div>
+      <div class="pc-item"><span class="pc-dot c"></span><span>Interessekonflikt i GP-ledede — forvalter sitter på begge sider av bordet</span></div>
+      <div class="pc-item"><span class="pc-dot c"></span><span>Rabatter kan bli store i krisetider — selgere tvinges til dårlige priser</span></div>
+      <div class="pc-item"><span class="pc-dot c"></span><span>Komplekse strukturer medfører høye juridiske transaksjonskostnader</span></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1rem">
+    <h3>📊 Historisk avkastning</h3>
+    <p>De ledende secondary-fondene (Lexington, Ardian, HarbourVest) har historisk levert 12–18 % netto IRR over ulike sykluser. Perioder med høy diskonto — som 2009 og 2022 — har gitt de beste kjøpsmulighetene. Secondary-fond har generelt lavere avkastningsspredning enn primære venturefond.</p>
+  </div>
+</section>
+
+<!-- AKTØRER -->
+<section id="aktorer" class="section">
+  <div class="sec-header">
+    <div class="sec-title">Sentrale aktører</div>
+    <div class="sec-sub">Secondaries-markedet har sitt eget økosystem av kjøpere, selgere, rådgivere og plattformer.</div>
+  </div>
+  <div class="player-grid">
+    <div class="player-card"><div class="p-type">Dedikerte secondary-fond</div><div class="p-name">Lexington Partners</div><div class="p-desc">Verdens største secondary-kjøper, over $75B AUM.</div></div>
+    <div class="player-card"><div class="p-type">Dedikerte secondary-fond</div><div class="p-name">Ardian Secondaries</div><div class="p-desc">Europeisk leder, kjent for systematisk porteføljekjøp.</div></div>
+    <div class="player-card"><div class="p-type">Dedikerte secondary-fond</div><div class="p-name">HarbourVest Partners</div><div class="p-desc">Global fondsinvestor med sterk secondary-platform.</div></div>
+    <div class="player-card"><div class="p-type">Dedikerte secondary-fond</div><div class="p-name">Coller Capital</div><div class="p-desc">London-basert, spesialist på komplekse strukturerte transaksjoner.</div></div>
+    <div class="player-card"><div class="p-type">Store kapitalforvaltere</div><div class="p-name">Blackstone Strategic Partners</div><div class="p-desc">Sterk på GP-ledede transaksjoner og continuation vehicles.</div></div>
+    <div class="player-card"><div class="p-type">Store kapitalforvaltere</div><div class="p-name">Goldman Sachs Alternatives</div><div class="p-desc">Aktiv innen PE- og venture-secondaries.</div></div>
+    <div class="player-card"><div class="p-type">Placement agents</div><div class="p-name">Lazard Private Capital</div><div class="p-desc">Ledende rådgiver for secondary-auksjoner globalt.</div></div>
+    <div class="player-card"><div class="p-type">Placement agents</div><div class="p-name">Campbell Lutyens</div><div class="p-desc">Spesialisert boutique for secondary-prosesser.</div></div>
+    <div class="player-card"><div class="p-type">Typiske selgere</div><div class="p-name">Pensjonskasser & Endowments</div><div class="p-desc">Selger for å rebalansere portefølje eller frigjøre kapital.</div></div>
+    <div class="player-card"><div class="p-type">Typiske selgere</div><div class="p-name">Banker / Finansinstitusjoner</div><div class="p-desc">Selger PE-eksponering pga. regulatoriske krav (Basel III).</div></div>
+    <div class="player-card"><div class="p-type">Digitale plattformer</div><div class="p-name">Palico / CEPRES</div><div class="p-desc">Markedsplasser for secondary-transaksjoner.</div></div>
+    <div class="player-card"><div class="p-type">Digitale plattformer</div><div class="p-name">Forge / Carta</div><div class="p-desc">Pre-IPO aksjehandel for ansatte og tidlige investorer.</div></div>
+  </div>
+</section>
+
+<!-- ORDLISTE -->
+<section id="ordliste" class="section">
+  <div class="sec-header">
+    <div class="sec-title">Ordliste</div>
+    <div class="sec-sub">Søk etter begreper eller bla gjennom listen.</div>
+  </div>
+  <input class="gloss-search" type="text" placeholder="Søk etter begrep..." id="gloss-search" oninput="filterGloss()" />
+  <div id="gloss-list">
+    <div class="gloss-item"><div class="gloss-term">NAV (Net Asset Value)</div><div class="gloss-def">Netto aktivaverdi — summen av verdien av alle investeringene i et fond, minus gjeld og kostnader. Brukes som referansepunkt for prising i secondary-transaksjoner.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Diskonto / Discount to NAV</div><div class="gloss-def">Rabatten kjøper får i forhold til fondets NAV. 20 % diskonto betyr at kjøper betaler 80 % av NAV. Høyere diskonto = billigere kjøp, men som regel også høyere risiko.</div></div>
+    <div class="gloss-item"><div class="gloss-term">J-Curve</div><div class="gloss-def">Mønsteret der et nytt fond typisk viser negativ avkastning de første årene (pga. kostnader og investeringer) før kurven snur og stiger. Secondary-kjøpere hopper over den negative fasen.</div></div>
+    <div class="gloss-item"><div class="gloss-term">LP (Limited Partner)</div><div class="gloss-def">Investor i et privat fond. LP-er bidrar med kapital, men overlater investeringsbeslutningene til GP-en.</div></div>
+    <div class="gloss-item"><div class="gloss-term">GP (General Partner)</div><div class="gloss-def">Fondsforvalteren — den som tar investeringsbeslutningene og mottar carried interest (resultathonorar).</div></div>
+    <div class="gloss-item"><div class="gloss-term">Carried Interest (Carry)</div><div class="gloss-def">GP-ens andel av overskuddet — typisk 20 % av avkastningen over en avtalt minimumsavkastning (hurdle rate). Den primære insentivstrukturen for fondsforvaltere.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Continuation Vehicle (CV)</div><div class="gloss-def">Et nytt fond opprettet av en GP for å holde ett eller flere selskaper lenger enn det opprinnelige fondets levetid tillater. Kjernen i GP-ledede secondaries.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Unfunded Commitment</div><div class="gloss-def">Den delen av LP-ens commitment som ennå ikke er kalt ned av fondet. I en secondary-transaksjon overtar kjøperen denne forpliktelsen.</div></div>
+    <div class="gloss-item"><div class="gloss-term">ROFR (Right of First Refusal)</div><div class="gloss-def">Forkjøpsrett — selskapet eller eksisterende investorer har rett til å matche et tilbud fra en tredjepart før aksjene kan selges videre.</div></div>
+    <div class="gloss-item"><div class="gloss-term">DPI (Distributed to Paid-In)</div><div class="gloss-def">Utbetalt kapital til LP-er delt på innbetalt kapital. DPI > 1x betyr at fondet har returnert mer enn det fikk inn. Det viktigste målet på realisert avkastning.</div></div>
+    <div class="gloss-item"><div class="gloss-term">TVPI (Total Value to Paid-In)</div><div class="gloss-def">Total fondverdi (utbetalt + urealisert) delt på innbetalt kapital. Inkluderer verdier som ikke er realisert ennå — bør tolkes med forsiktighet.</div></div>
+    <div class="gloss-item"><div class="gloss-term">IRR (Internal Rate of Return)</div><div class="gloss-def">Intern avkastningsrate — tar hensyn til tidspunkt for alle kontantstrømmer. Standardmålet for avkastning i PE og venture.</div></div>
+    <div class="gloss-item"><div class="gloss-term">LPA (Limited Partnership Agreement)</div><div class="gloss-def">Fondets juridiske rammeverk — regulerer alt fra investeringsmandat til overføringsbegrensninger for LP-andeler.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Fairness Opinion</div><div class="gloss-def">En uavhengig vurdering fra en tredjepart (gjerne en investeringsbank) om transaksjonsprisen er rettferdig. Obligatorisk i mange GP-ledede transaksjoner.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Tender Offer</div><div class="gloss-def">Formelt tilbud til aksjonærer om å kjøpe aksjer til en spesifisert pris. Vanlig mekanisme ved direktekjøp fra ansatte og tidlige investorer.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Placement Agent</div><div class="gloss-def">Finansiell rådgiver som kobler selgere med kjøpere og kjører prosessen. Tar et suksesshonorar — vanligvis 1–2 % av transaksjonsverdi ved closing.</div></div>
+    <div class="gloss-item"><div class="gloss-term">NAV True-Up</div><div class="gloss-def">Prismekanisme der den endelige prisen justeres mot den offisielle NAV-rapporten på closingdato. Beskytter begge parter mot markedssvingninger i prosessperioden.</div></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="section">
+  <div class="sec-header">
+    <div class="sec-title">Test deg selv</div>
+    <div class="sec-sub">7 spørsmål, ett om gangen. Hva har du lært?</div>
+  </div>
+
+  <div class="quiz-progress">
+    <div class="quiz-bar"><div class="quiz-fill" id="quiz-fill" style="width:0%"></div></div>
+    <div class="quiz-counter" id="quiz-counter">1 / 7</div>
+  </div>
+
+  <div class="quiz-card" id="quiz-card"></div>
+
+  <div class="quiz-score" id="quiz-score">
+    <div class="score-ring">
+      <div class="score-num" id="score-num"></div>
+      <div class="score-of">av 7</div>
+    </div>
+    <div class="score-msg" id="score-msg"></div>
+    <div class="score-sub" id="score-sub"></div>
+    <button class="btn" onclick="resetQuiz()">Ta quizen på nytt</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Aurora 2ary</div>
+  Bygget som en interaktiv læringsressurs. Innholdet er for pedagogisk formål og er ikke investeringsrådgivning.
+</footer>
+
+<script>
+// ── Theme ──
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('theme-toggle').textContent = isDark ? '🌙 Mørk modus' : '☀ Lys modus';
+}
+
+// ── Mobile menu ──
+function toggleMenu() {
+  document.getElementById('nav-links').classList.toggle('open');
+}
+
+// ── Nav routing ──
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.section).classList.add('active');
+    document.getElementById('nav-links').classList.remove('open');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+// ── Accordion ──
+function toggleCard(el) { el.classList.toggle('open'); }
+
+// ── Calculator ──
+function calcUpdate() {
+  const nav      = parseFloat(document.getElementById('nav').value)      || 0;
+  const discount = parseFloat(document.getElementById('discount').value) || 0;
+  const stake    = parseFloat(document.getElementById('stake').value)    || 0;
+  const unfunded = parseFloat(document.getElementById('unfunded').value) || 0;
+  const price = nav * (stake / 100) * (1 - discount / 100);
+  document.getElementById('r-price').textContent = price.toFixed(1);
+  document.getElementById('r-pct').textContent   = (100 - discount).toFixed(0) + ' %';
+  document.getElementById('r-total').textContent = (price + unfunded).toFixed(1);
+}
+calcUpdate();
+
+// ── Glossary ──
+function filterGloss() {
+  const q = document.getElementById('gloss-search').value.toLowerCase();
+  document.querySelectorAll('.gloss-item').forEach(item => {
+    item.classList.toggle('hidden', q.length > 0 && !item.textContent.toLowerCase().includes(q));
+  });
+}
+
+// ── Quiz ──
+const questions = [
+  { q: 'Hva betyr en diskonto til NAV på 25 % i en secondary-transaksjon?',
+    opts: ['Kjøper betaler 75 % av fondets netto aktivaverdi','Kjøper betaler 125 % av NAV','Avkastningen forventes 25 % lavere enn primærfond','Fondets verdi har falt 25 % siden forrige rapport'],
+    ans: 0, exp: 'Riktig! Diskonto = rabatt. Kjøper betaler 100 % − 25 % = 75 % av NAV.' },
+  { q: 'Hva er det primære formålet med et Continuation Vehicle (CV)?',
+    opts: ['Gi LP-er mulighet til å selge seg ut','La GP beholde attraktive selskaper etter fondets levetid','Refinansiere fondets gjeld til lavere rente','Unngå skatt på realisert gevinst'],
+    ans: 1, exp: 'Nettopp! CV-er lar GP overføre toppinvesteringer til et nytt kjøretøy og gi eksisterende LP-er valgfrihet.' },
+  { q: 'Hvilken fordel er mest typisk for secondary-investeringer?',
+    opts: ['Høyere carry til GP','Lengre investeringshorisont enn primærfond','Redusert J-curve-effekt','Ingen unfunded commitments'],
+    ans: 2, exp: 'Korrekt! Secondary-kjøpere investerer i modne porteføljer og hopper over den negative fasen av J-curve.' },
+  { q: 'Hvem er typisk selger i en LP secondary-transaksjon?',
+    opts: ['En startup-grunnlegger','En fondsforvalter (GP)','En eksisterende LP som ønsker likviditet','Et børsnotert selskap'],
+    ans: 2, exp: 'Riktig — LP secondary innebærer at en eksisterende fondsinvestor (LP) selger sin andel.' },
+  { q: 'Hva er en «Fairness Opinion» i GP-ledede secondaries?',
+    opts: ['En vurdering av GP-ens historiske avkastning','En uavhengig vurdering av om prisen er rettferdig','En klausul som gir LP-er vetorett','Et krav om enstemmig LP-godkjenning'],
+    ans: 1, exp: 'Riktig! Avgis av en uavhengig tredjepart — viktig fordi GP har en interessekonflikt i slike transaksjoner.' },
+  { q: 'Hva er ROFR (Right of First Refusal)?',
+    opts: ['Rett til å delta i neste finansieringsrunde','Rett til å kjøpe aksjer under markedspris','Rett til å matche et tredjeparts tilbud om aksjer','En klausul som blokkerer alle sekundærsalg'],
+    ans: 2, exp: 'Korrekt! ROFR gir selskapet eller eksisterende aksjonærer rett til å kjøpe på samme betingelser som tredjepart tilbyr.' },
+  { q: 'Hvilket nøkkeltall viser om et fond har returnert mer enn investert kapital?',
+    opts: ['IRR','TVPI','DPI','NAV'],
+    ans: 2, exp: 'DPI (Distributed to Paid-In) måler kun faktisk utbetalt kapital. DPI > 1x betyr at du har fått tilbake mer enn du satte inn.' }
+];
+
+const LETTERS = ['A','B','C','D'];
+let currentQ = 0, score = 0, answered = false;
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('quiz-fill').style.width = (currentQ / questions.length * 100) + '%';
+  document.getElementById('quiz-counter').textContent = `${currentQ + 1} / ${questions.length}`;
+  document.getElementById('quiz-card').innerHTML = `
+    <div class="quiz-q-text">${currentQ + 1}. ${q.q}</div>
+    <div class="quiz-opts">
+      ${q.opts.map((o, i) => `
+        <button class="quiz-opt" data-i="${i}" onclick="pickAnswer(this,${i})">
+          <span class="quiz-opt-letter">${LETTERS[i]}</span>${o}
+        </button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="qfb"></div>
+    <button class="quiz-next" id="qnext" onclick="nextQuestion()">
+      ${currentQ < questions.length - 1 ? 'Neste spørsmål →' : 'Se resultatet →'}
+    </button>`;
+  answered = false;
+}
+
+function pickAnswer(el, idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  document.querySelectorAll('.quiz-opt').forEach(o => o.disabled = true);
+  const correct = idx === q.ans;
+  if (correct) score++;
+  el.classList.add(correct ? 'correct' : 'wrong');
+  document.querySelector(`[data-i="${q.ans}"]`).classList.add('correct');
+  const fb = document.getElementById('qfb');
+  fb.textContent = (correct ? '✅ ' : '❌ ') + q.exp;
+  fb.className = `quiz-feedback show ${correct ? 'ok' : 'no'}`;
+  document.getElementById('qnext').classList.add('show');
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= questions.length) showScore();
+  else renderQuestion();
+}
+
+function showScore() {
+  document.getElementById('quiz-fill').style.width = '100%';
+  document.getElementById('quiz-counter').textContent = `${questions.length} / ${questions.length}`;
+  document.getElementById('quiz-card').style.display = 'none';
+  document.getElementById('quiz-score').classList.add('show');
+  document.getElementById('score-num').textContent = score;
+  const msgs = [
+    ['Ikke helt i mål ennå', 'Les gjennom guiden og prøv igjen — du kommer deg dit!'],
+    ['Godt forsøk!', 'Du har grunnlaget på plass. Noen begreper er verdt å repetere.'],
+    ['Solid kunnskap!', 'Du forstår det meste av secondary-universet.'],
+    ['Imponerende!', 'Du behersker secondary venture — kanskje på tide å investere?']
+  ];
+  const i = score <= 2 ? 0 : score <= 4 ? 1 : score <= 6 ? 2 : 3;
+  document.getElementById('score-msg').textContent = msgs[i][0];
+  document.getElementById('score-sub').textContent = msgs[i][1];
+}
+
+function resetQuiz() {
+  currentQ = 0; score = 0; answered = false;
+  document.getElementById('quiz-card').style.display = 'block';
+  document.getElementById('quiz-score').classList.remove('show');
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
